@@ -5,6 +5,18 @@ Cada entrada documenta qué se deployó, cuándo, quién, y el resultado de la v
 
 ---
 
+## 2026-12-28 12:47 — Nehuen Antu Berni
+
+**Cambio:** `itemprop="image"` en la ficha (WE-58741)
+**Ambiente:** stage efímero de Quiksilver (Shield, ishop32, `quiksilver-we58741.stage.rollpix.dev`, 2.4.7-p10, production mode, clon de prod del 2026-12-28 con datos anónimos). `gallery-vertical.phtml` copiado sobre `vendor/rollpix/module-product-gallery` + `cache:clean block_html full_page layout`. Backup del original en `~/bkp_WE58741_20261228_124723/`.
+
+**Estado:** ✅ OK (builder) — falta QA
+
+**Resultado:**
+- 14 de 14 fichas declaran la imagen dentro del Product del body: 6 normales (una por marca), 3 con video en la galería (declaran la foto, no el video) y 5 sin fotos (placeholder).
+- Prueba de resultados enriquecidos de Google con el HTML de `dcshoes …/llavero-lanyard-bl-dc`: Fichas de comerciantes y Fragmentos de productos, 1 elemento válido cada uno, sólo avisos no críticos.
+- Geometría de la galería idéntica con y sin el link en 3 fichas, a 1440 y 390 px (Chromium).
+
 ## 2026-11-13 11:00 — Nehuen Antu Berni
 
 **Commit:** `4744053`

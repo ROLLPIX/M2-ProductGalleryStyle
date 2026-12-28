@@ -10,6 +10,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [1.10.2] — 2026-12-28
+
+### Fixed
+
+- **`fix(seo)`**: la ficha no declaraba la imagen del producto en los datos estructurados. El módulo saca la galería nativa de Magento, que es la que trae `<link itemprop="image">`, y no lo reponía: Search Console marcaba "Falta el campo image" y el producto quedaba afuera de los resultados enriquecidos de compra. Ahora `gallery-vertical.phtml` lo emite con la imagen base (la primera foto si la base es un video, el placeholder si no hay fotos) ([WE-58741](https://we.rollpix.app/tickets/WE-58741)).
+
 ## [1.10.1] — 2026-11-17
 
 Hallazgos de Ximena Gomez probando 1.10.0 en prod de Quiksilver el 2026-11-12 ([WE-15768](https://we.rollpix.app/tickets/WE-15768)).
