@@ -54,6 +54,18 @@ if ($isPlaceholder) {
     }
 }
 
+// Main image for structured data. Magento's native gallery.phtml, which this
+// template replaces, is what declares itemprop="image" for the Product scope
+// opened on <body>; without it Google rejects the merchant listing.
+// $imageItems is already sorted with the base image first.
+$schemaImageUrl = $placeholderUrl;
+foreach ($imageItems as $img) {
+    if ($img->getData('media_type') !== 'external-video') {
+        $schemaImageUrl = $img->getData('large_image_url') ?: $img->getData('url');
+        break;
+    }
+}
+
 // Get ViewModel
 /** @var \Rollpix\ProductGallery\ViewModel\GalleryConfig $galleryConfig */
 $galleryConfig = $block->getData('gallery_config');
@@ -193,6 +205,10 @@ $gridImageColumns = $columnCss['gridImageColumns'] ?? 2;
 <div class="<?= $block->escapeHtmlAttr(implode(' ', $wrapperClasses)) ?>"
      style="isolation: isolate;" data-role="rp-gallery"
      data-mage-init='{<?php if ($stickyGallery): ?>"rpStickyScroll": <?= /* @noEscape */ $jsConfig ?>, <?php endif; ?>"rpGalleryZoom": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryCarousel": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryTabs": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryEffects": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryThumbnails": <?= /* @noEscape */ $jsConfig ?>, "rpGallerySlider": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryModalZoom": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryCarouselZoom": <?= /* @noEscape */ $jsConfig ?>, "rpGalleryVideo": <?= /* @noEscape */ $jsConfig ?>}'>
+
+    <?php if ($schemaImageUrl): ?>
+    <link itemprop="image" href="<?= $block->escapeUrl($schemaImageUrl) ?>"/>
+    <?php endif; ?>
 
     <?php if ($layoutType === 'slider'): ?>
     <div class="rp-slider-wrapper">
